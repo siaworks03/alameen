@@ -1,0 +1,39 @@
+:root{--ivory:#fbf6ec;--gold:#a9761c;--light:#e9cd85;--brown:#37240f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-x:hidden;font-family:Mulish,sans-serif;color:var(--brown);
+  background:radial-gradient(120% 60% at 100% 30%,#f1e6d0,transparent 60%),radial-gradient(100% 50% at 0 85%,#f3e9d6,transparent 60%),var(--ivory)}
+body::before,body::after{content:"";position:fixed;width:340px;height:340px;border:7px solid transparent;border-top-color:var(--light);border-radius:50%;pointer-events:none}
+body::before{top:-70px;left:-190px;transform:rotate(-45deg)}
+body::after{bottom:-70px;right:-190px;transform:rotate(135deg)}
+main{width:min(100%,430px);margin:auto;padding:44px 22px 30px;text-align:center}
+.logo{width:100%;height:auto}
+.line{font-family:Marcellus,serif;font-size:1.15rem;margin:14px 0 30px}
+nav{display:grid;gap:14px}
+nav a{display:flex;align-items:center;gap:16px;padding:14px 22px;text-align:left;color:inherit;text-decoration:none;
+  border:1.5px solid var(--gold);border-radius:40px;background:#fffdf8;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+nav a::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#f6e2ae99 50%,transparent 65%);transform:translateX(-100%);transition:transform .6s}
+nav a:hover,nav a:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px #a9761c2e}
+nav a:hover::after,nav a:active::after{transform:translateX(100%)}
+a:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+nav svg{width:30px;height:30px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round}
+b{display:block;font:400 1.15rem Marcellus,serif}
+small{font-size:.82rem;opacity:.75}
+.toast{min-height:1.6em;margin-top:10px;font-size:.9rem}
+footer{margin-top:18px;padding-top:22px;border-top:1px solid var(--light);font-size:.88rem;line-height:1.7}
+footer a{color:inherit;text-decoration:none}
+
+/* opening: arch draws, logo appears, doors slide open */
+.intro{position:fixed;inset:0;z-index:9;display:grid;place-items:center;animation:gone 0s 3.5s forwards;cursor:pointer}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:var(--ivory);animation:open .9s 2.5s cubic-bezier(.7,0,.2,1) forwards}
+.left{left:0;--to:-100%}.right{right:0;--to:100%}
+.seal{position:relative;width:220px;height:286px;animation:fade .4s 2.4s forwards}
+.seal svg{width:100%;height:100%;fill:none;stroke:var(--gold);stroke-width:2}
+.seal path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s ease-in-out forwards}
+.seal img{position:absolute;width:68%;left:16%;top:30%;opacity:0;animation:rise .9s 1.1s ease-out forwards}
+.intro.skip{display:none}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:0}}
+@keyframes open{to{transform:translateX(var(--to))}}
+@keyframes gone{to{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}*{transition:none!important}}
